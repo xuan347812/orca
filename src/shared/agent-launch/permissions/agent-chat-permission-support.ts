@@ -56,6 +56,9 @@ export const NATIVE_CHAT_AGENTS = [
   'devin',
   'codebuddy',
   'doubao',
+  'dumate',
+  'trae',
+  'muse',
   'dsh',
   'qoder-cn'
 ] as const
@@ -97,6 +100,9 @@ const AGENT_CHAT_PERMISSION_MODES_BY_AGENT: Record<
   // CodeBuddy's own modes, as Claude Code's: Accept Edits, and Auto has a model review each action.
   codebuddy: CLAUDE_CHAT_PERMISSION_MODES,
   doubao: ACP_CHAT_PERMISSION_MODES,
+  dumate: ACP_CHAT_PERMISSION_MODES,
+  trae: ACP_CHAT_PERMISSION_MODES,
+  muse: ACP_CHAT_PERMISSION_MODES,
   dsh: ACP_CHAT_PERMISSION_MODES,
   'qoder-cn': ACP_CHAT_PERMISSION_MODES
 }
@@ -124,6 +130,7 @@ export function savedChatPermissionMode(
   support: AgentChatPermissionModeSupport,
   intent: unknown
 ): AgentChatPermissionChoice
+/** The saved choice if this agent offers it; anything else asks, never grants more access. */
 export function savedChatPermissionMode(
   support: AgentChatPermissionModeSupport,
   intent: unknown
