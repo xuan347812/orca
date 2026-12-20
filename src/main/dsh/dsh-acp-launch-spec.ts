@@ -1,8 +1,9 @@
 import { mkdir, writeFile } from 'node:fs/promises'
-import { join } from 'node:path'
+import { basename, join } from 'node:path'
 import type { AcpLaunchSpec } from '../acp/launch/acp-launch-contract'
 import { DSH_ACP_DIALECT } from '../acp/acp-dialects/dsh-dialect'
 import { directoryAccountBinding } from '../acp/launch/acp-account-binding'
+import { windowsUninstallInstallLocations } from '../windows/windows-uninstall-install-locations'
 import {
   isValidEnvironmentVariableName,
   readEnvironmentVariable
@@ -33,8 +34,11 @@ function dshInstallDirectories(input: {
   homePath: string
 }): string[] {
   const { env, homePath } = input
+  const explicit = readEnvironmentVariable(env, 'DSH_INSTALL_DIR')?.trim()
+  const extra = explicit ? [explicit] : []
   if (process.platform === 'darwin') {
     return [
+      ...extra,
       '/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin',
       join(
         homePath,
@@ -54,12 +58,24 @@ function dshInstallDirectories(input: {
     const localAppData =
       readEnvironmentVariable(env, 'LOCALAPPDATA')?.trim() || join(homePath, 'AppData', 'Local')
     const programFiles = readEnvironmentVariable(env, 'ProgramFiles')?.trim() || 'C:\\Program Files'
+    const registryDirs = windowsUninstallInstallLocations('DeepSeek Harness').flatMap((root) => {
+      const normalized = root.toLowerCase()
+      if (normalized.endsWith('\\cli\\bin') || normalized.endsWith('\\bin')) {
+        return [root]
+      }
+      if (basename(root).toLowerCase() === 'resources') {
+        return [join(root, 'runtime', 'cli', 'bin')]
+      }
+      return [join(root, 'resources', 'runtime', 'cli', 'bin')]
+    })
     return [
+      ...extra,
+      ...registryDirs,
       join(localAppData, 'Programs', 'DeepSeek Harness', 'resources', 'runtime', 'cli', 'bin'),
       join(programFiles, 'DeepSeek Harness', 'resources', 'runtime', 'cli', 'bin')
     ]
   }
-  return [join(homePath, '.local', 'bin'), '/usr/local/bin']
+  return [...extra, join(homePath, '.local', 'bin'), '/usr/local/bin']
 }
 
 /** Keeps a listing or tool-free session's files in its own Orca run folder, out of user history. */

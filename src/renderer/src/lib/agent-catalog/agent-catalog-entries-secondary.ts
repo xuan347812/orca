@@ -156,6 +156,13 @@ export function secondaryAgentCatalogEntries(): AgentCatalogEntry[] {
       homepageUrl: 'https://www.doubao.com/chat/'
     },
     {
+      id: 'dumate',
+      label: translate('auto.lib.agent.catalog.dumate_label', 'DuMate'),
+      cmd: 'dumate-opencode',
+      searchAliases: ['dumate', '百度 dumate'],
+      homepageUrl: 'https://www.dumate.cn/'
+    },
+    {
       id: 'jcode',
       label: translate('auto.lib.agent.catalog.jcode_label', 'Jcode'),
       cmd: 'jcode',
