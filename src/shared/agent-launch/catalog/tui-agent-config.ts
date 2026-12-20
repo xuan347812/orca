@@ -58,6 +58,9 @@ const TUI_AGENT_CONFIG_SOURCE: Record<TuiAgent, TuiAgentConfigSource> = {
   // Why: their commander parsers read a dash-leading prompt (`- [ ] fix …`) as an unknown option.
   // prettier-ignore
   codebuddy: { detectCmd: 'codebuddy', detectCmdAliases: ['cbc'], promptInjectionMode: 'argv', argvPromptSeparator: '--' },
+  // Why: bare `doubao` opens the interactive TUI; `-p` is a one-shot, so prompts are typed in after startup.
+  // prettier-ignore
+  doubao: { detectCmd: 'doubao', promptInjectionMode: 'stdin-after-start' },
   // prettier-ignore
   openclaude: { detectCmd: 'openclaude', promptInjectionMode: 'argv', argvPromptSeparator: '--', draftPromptFlag: '--prefill' },
   codex: {

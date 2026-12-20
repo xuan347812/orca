@@ -16,6 +16,8 @@ export const AUTO_TUI_AGENT_ARGS: Partial<Record<TuiAgent, string>> = {
 export const YOLO_TUI_AGENT_ARGS: Partial<Record<TuiAgent, string>> = {
   claude: '--dangerously-skip-permissions',
   codebuddy: '--dangerously-skip-permissions',
+  // Why: Doubao CLI's own flag for unrestricted network and file access.
+  doubao: '--dangerously-bypass-approvals-and-sandbox',
   'claude-agent-teams': '--dangerously-skip-permissions',
   openclaude: '--dangerously-skip-permissions',
   codex: '--dangerously-bypass-approvals-and-sandbox',
