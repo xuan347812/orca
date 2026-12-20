@@ -45,9 +45,9 @@ export const DOUBAO_LAUNCH_SPEC: AcpLaunchSpec = {
     listingNamesConfiguredModel: true,
     inPrivateFolder: true,
     listsOnDemand: true,
-    discardSession: async ({ sessionId, runAgent }) => {
-      await runAgent(['delete', sessionId, '--yes'])
-    }
+    // Doubao's ACP session id is a UUID, while `doubao delete` accepts only its numeric CLI session ids.
+    // An unprompted listing session leaves no entry in `doubao --list`, so there is nothing to discard.
+    discardSession: async () => {}
   },
   instructions: deliverDoubaoInstructions,
   transcriptImport: null,

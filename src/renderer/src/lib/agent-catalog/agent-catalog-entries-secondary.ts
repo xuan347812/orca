@@ -152,6 +152,7 @@ export function secondaryAgentCatalogEntries(): AgentCatalogEntry[] {
       id: 'doubao',
       label: translate('auto.lib.agent.catalog.doubao_label', 'Doubao'),
       cmd: 'doubao',
+      searchAliases: ['豆包', 'doubao'],
       homepageUrl: 'https://www.doubao.com/chat/'
     },
     {
