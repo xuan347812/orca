@@ -50,6 +50,9 @@ import { CLINE_LAUNCH_SPEC } from '../../cline/cline-acp-launch-spec'
 import { DEVIN_LAUNCH_SPEC } from '../../devin/devin-acp-launch-spec'
 import { CODEBUDDY_LAUNCH_SPEC } from '../../codebuddy/codebuddy-acp-launch-spec'
 import { DOUBAO_LAUNCH_SPEC } from '../../doubao/doubao-acp-launch-spec'
+import { DUMATE_LAUNCH_SPEC } from '../../dumate/dumate-acp-launch-spec'
+import { TRAE_LAUNCH_SPEC } from '../../trae/trae-acp-launch-spec'
+import { MUSE_LAUNCH_SPEC } from '../../muse/muse-acp-launch-spec'
 import { DSH_LAUNCH_SPEC } from '../../dsh/dsh-acp-launch-spec'
 import { QODER_CN_LAUNCH_SPEC } from '../../qoder-cn/qoder-cn-acp-launch-spec'
 import type { AcpLaunchSpec } from './acp-launch-contract'
@@ -225,6 +228,9 @@ export const ACP_LAUNCH_SPECS: readonly AcpLaunchSpec[] = [
   DEVIN_LAUNCH_SPEC,
   CODEBUDDY_LAUNCH_SPEC,
   DOUBAO_LAUNCH_SPEC,
+  DUMATE_LAUNCH_SPEC,
+  TRAE_LAUNCH_SPEC,
+  MUSE_LAUNCH_SPEC,
   DSH_LAUNCH_SPEC,
   QODER_CN_LAUNCH_SPEC
 ]
