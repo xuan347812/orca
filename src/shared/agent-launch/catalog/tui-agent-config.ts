@@ -61,6 +61,9 @@ const TUI_AGENT_CONFIG_SOURCE: Record<TuiAgent, TuiAgentConfigSource> = {
   // Why: bare `doubao` opens the interactive TUI; `-p` is a one-shot, so prompts are typed in after startup.
   // prettier-ignore
   doubao: { detectCmd: 'doubao', promptInjectionMode: 'stdin-after-start' },
+  // Why: DuMate has no separate CLI; its bundled opencode binary is the executable Orca can detect.
+  // prettier-ignore
+  dumate: { detectCmd: 'dumate-opencode', promptInjectionMode: 'stdin-after-start' },
   // prettier-ignore
   openclaude: { detectCmd: 'openclaude', promptInjectionMode: 'argv', argvPromptSeparator: '--', draftPromptFlag: '--prefill' },
   codex: {
