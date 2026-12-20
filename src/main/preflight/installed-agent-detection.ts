@@ -1,4 +1,5 @@
 // orca skills loads detection outside Electron; exclude integration-client dependencies.
+import { existsSync } from 'node:fs'
 import { homedir } from 'node:os'
 import path from 'node:path'
 import {
@@ -19,6 +20,8 @@ import type { TuiAgent } from '../../shared/agent-launch/catalog/tui-agent'
 import type { TuiAgentDetectionRuntime } from '../../shared/agent-launch/catalog/tui-agent-config-types'
 import { extractExecutableToken } from '../../shared/agent-launch/installation/managed-agent-command-token'
 import { isTuiAgent } from '../../shared/agent-launch/catalog/tui-agent-config'
+import { getExecutableNames } from '../../shared/shell/command-resolution/node-cli-command-resolution'
+import { acpLaunchSpecFor } from '../acp/launch/acp-launch-registry'
 import { readInstalledManagedAgents } from './managed-agent-detection'
 
 export type InstalledAgentDetectionOptions = {
@@ -137,6 +140,32 @@ export async function detectInstalledAgents(
       probe.requiredCommands.every((required) => found.has(required))
     ) {
       detected.push(id)
+    }
+  }
+  // Agents bundled inside desktop apps (DuMate) or installed on another drive (DeepSeek Harness)
+  // are absent from PATH; count an existing executable in the agent's own install directories.
+  if (runtime === process.platform) {
+    const env = Object.fromEntries(
+      Object.entries(process.env).filter((entry): entry is [string, string] => Boolean(entry[1]))
+    )
+    const homePath = homedir()
+    for (const command of commands) {
+      if (detected.includes(command.id)) {
+        continue
+      }
+      const spec = acpLaunchSpecFor(command.id)
+      if (!spec) {
+        continue
+      }
+      const names = getExecutableNames(runtime, spec.command)
+      const directories = spec.installDirectories({ env, homePath })
+      if (
+        directories.some((directory) =>
+          names.some((name) => existsSync(path.join(directory, name)))
+        )
+      ) {
+        detected.push(command.id)
+      }
     }
   }
   return detected
