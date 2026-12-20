@@ -162,6 +162,8 @@ const NATIVE_CHAT_AGENT_PROFILES: Record<NativeChatAgent, NativeChatAgentProfile
     keepsScannedSkills: true,
     expandsSlashCommandsFromText: true
   },
+  // Doubao's ACP exposes no skill invocation from chat, so no folder scan runs.
+  doubao: null,
   // Orca knows no Qoder CN skill folders yet; live sessions report their own commands.
   'qoder-cn': null
 }
