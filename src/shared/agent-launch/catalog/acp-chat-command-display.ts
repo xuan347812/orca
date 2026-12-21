@@ -8,8 +8,6 @@ export type AcpChatCommandSpec = {
 // Single source for ACP specs with `ignoreAgentCommandSetting` so Settings cannot drift from launch.
 export const ACP_CHAT_COMMAND_IGNORING_TERMINAL = {
   dsh: { command: 'dsh', args: ['--profile', 'acp'] },
-  trae: { command: 'traecli', args: ['acp', 'serve'] },
-  muse: { command: 'muse', args: ['acp'] },
   dumate: { command: 'dumate-opencode', args: ['acp'] },
   kiro: { command: 'kiro-cli', args: ['acp', '--agent-engine', 'v3', '--auth-method', 'cli'] }
 } as const satisfies Partial<Record<TuiAgent, AcpChatCommandSpec>>

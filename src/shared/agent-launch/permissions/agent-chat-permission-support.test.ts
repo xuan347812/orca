@@ -37,8 +37,6 @@ const FALLBACKS: Partial<
   dsh: { 'accept-edits': 'ask', auto: 'ask' },
   doubao: { 'accept-edits': 'ask', auto: 'ask' },
   dumate: { 'accept-edits': 'ask', auto: 'ask' },
-  trae: { 'accept-edits': 'ask', auto: 'ask' },
-  muse: { 'accept-edits': 'ask', auto: 'ask' },
   'qoder-cn': { 'accept-edits': 'ask', auto: 'ask' }
 }
 
@@ -60,7 +58,7 @@ describe('savedChatPermissionMode', () => {
       }
     }
 
-    expect(agentsWithModes).toHaveLength(27)
+    expect(agentsWithModes).toHaveLength(25)
     expect(agentsWithoutModes).toEqual(['pi', 'aug'])
   })
 })
