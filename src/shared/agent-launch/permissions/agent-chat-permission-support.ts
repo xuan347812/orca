@@ -57,8 +57,6 @@ export const NATIVE_CHAT_AGENTS = [
   'codebuddy',
   'doubao',
   'dumate',
-  'trae',
-  'muse',
   'dsh',
   'qoder-cn'
 ] as const
@@ -101,8 +99,6 @@ const AGENT_CHAT_PERMISSION_MODES_BY_AGENT: Record<
   codebuddy: CLAUDE_CHAT_PERMISSION_MODES,
   doubao: ACP_CHAT_PERMISSION_MODES,
   dumate: ACP_CHAT_PERMISSION_MODES,
-  trae: ACP_CHAT_PERMISSION_MODES,
-  muse: ACP_CHAT_PERMISSION_MODES,
   dsh: ACP_CHAT_PERMISSION_MODES,
   'qoder-cn': ACP_CHAT_PERMISSION_MODES
 }
