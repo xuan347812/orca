@@ -128,19 +128,6 @@ export const AGENT_SESSION_SETUP_COMMANDS = [
   },
   // Doubao CLI signs in with `doubao login`; its installer ships from the Doubao website.
   { agent: 'doubao', loginCommand: ['doubao', 'login'] },
-  // TRAE CLI signs in through its TUI `/login`; PAT auth uses TRAECLI_PERSONAL_ACCESS_TOKEN.
-  {
-    agent: 'trae',
-    loginCommand: ['traecli'],
-    slashCommand: '/login',
-    windowsInstallScript: 'https://trae.cn/trae-cli/install_v2.ps1'
-  },
-  // Muse signs in with a browser code; META_API_KEY also works.
-  {
-    agent: 'muse',
-    loginCommand: ['muse', 'login'],
-    windowsInstallScript: 'https://dev.meta.ai/install.ps1'
-  },
   // DuMate signs in through its desktop app; its bundled opencode uses that desktop backend.
   { agent: 'dumate', loginCommand: [] },
   // `dsh web` opens the local Models & credentials UI; users can also set DEEPSEEK_API_KEY.
