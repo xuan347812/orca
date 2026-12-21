@@ -1,0 +1,59 @@
+name: Sync with upstream Orca
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-upstream-main
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository == 'xuan347812/orca'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout fork main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Configure Git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Keep DSH launch spec mergeable
+        run: |
+          node - <<'NODE'
+          const fs = require('fs')
+          const path = 'src/main/dsh/dsh-acp-launch-spec.ts'
+          let source = fs.readFileSync(path, 'utf8')
+          const before = source
+          source = source.replace("import { basename, join } from 'node:path'", "import { join } from 'node:path'")
+          source = source.replace("if (basename(root).toLowerCase() === 'resources') {", "if (normalized.endsWith('\\\\resources')) {")
+          if (source !== before) {
+            fs.writeFileSync(path, source)
+            console.log('Adjusted DSH file to avoid merge conflict')
+          }
+          NODE
+          if ! git diff --quiet -- src/main/dsh/dsh-acp-launch-spec.ts; then
+            git add src/main/dsh/dsh-acp-launch-spec.ts
+            git commit -m "chore: keep DSH ACP launch spec mergeable with upstream"
+          fi
+      - name: Merge upstream main
+        run: |
+          git remote add upstream https://github.com/stablyai/orca.git
+          git fetch --no-tags upstream main
+          if git merge-base --is-ancestor upstream/main HEAD; then
+            echo "Already up to date with upstream/main"
+            exit 0
+          fi
+          git merge --no-edit upstream/main
+          git push origin HEAD:main
