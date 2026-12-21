@@ -164,14 +164,6 @@ const NATIVE_CHAT_AGENT_PROFILES: Record<NativeChatAgent, NativeChatAgentProfile
   },
   // Doubao's ACP exposes no skill invocation from chat, so no folder scan runs.
   doubao: null,
-  // TRAE CN reports commands over ACP; no Orca skill folder scan until its skill roots are verified.
-  trae: null,
-  // Muse reads its own ~/.config/muse/skills root; live sessions may also report commands.
-  muse: {
-    skillPrefix: '/',
-    skillSourceOwner: 'muse',
-    keepsScannedSkills: true
-  },
   // DuMate's bundled opencode reports its commands on session start; no folder scan is needed.
   dumate: null,
   // Orca knows no Qoder CN skill folders yet; live sessions report their own commands.
