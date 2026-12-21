@@ -23,7 +23,8 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: main
-          fetch-depth: 0
+          fetch-depth: 30
+          filter: blob:none
           token: ${{ secrets.GITHUB_TOKEN }}
       - name: Configure Git
         run: |
@@ -50,10 +51,18 @@ jobs:
       - name: Merge upstream main
         run: |
           git remote add upstream https://github.com/stablyai/orca.git
-          git fetch --no-tags upstream main
+          git fetch --no-tags --filter=blob:none --depth=600 upstream main
+          if ! git merge-base HEAD upstream/main >/dev/null; then
+            echo "No merge-base in shallow history; deepening fetch..."
+            git fetch --no-tags --filter=blob:none --deepen=2000 upstream main
+          fi
           if git merge-base --is-ancestor upstream/main HEAD; then
             echo "Already up to date with upstream/main"
             exit 0
           fi
-          git merge --no-edit upstream/main
+          git merge --no-commit --no-ff upstream/main
+          # GITHUB_TOKEN cannot push workflow-file changes; keep this fork's workflows.
+          git restore --source=HEAD --staged --worktree -- .github/workflows
+          git clean -fd -- .github/workflows
+          git commit -m "Merge upstream Orca main"
           git push origin HEAD:main
