@@ -1,5 +1,5 @@
 import { mkdir, writeFile } from 'node:fs/promises'
-import { basename, join } from 'node:path'
+import { join } from 'node:path'
 import type { AcpLaunchSpec } from '../acp/launch/acp-launch-contract'
 import { DSH_ACP_DIALECT } from '../acp/acp-dialects/dsh-dialect'
 import { directoryAccountBinding } from '../acp/launch/acp-account-binding'
@@ -63,7 +63,7 @@ function dshInstallDirectories(input: {
       if (normalized.endsWith('\\cli\\bin') || normalized.endsWith('\\bin')) {
         return [root]
       }
-      if (basename(root).toLowerCase() === 'resources') {
+      if (normalized.endsWith('\\resources')) {
         return [join(root, 'runtime', 'cli', 'bin')]
       }
       return [join(root, 'resources', 'runtime', 'cli', 'bin')]
